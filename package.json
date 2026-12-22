@@ -1,0 +1,34 @@
+{
+  "name": "ferry",
+  "version": "0.1.0",
+  "description": "Copy Dropbox folders to a NAS with rclone, verified, with an optional autopilot that archives old months.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --import ./test/register.mjs --test test/*.test.mts",
+    "set-password": "node scripts/set-password.mjs",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

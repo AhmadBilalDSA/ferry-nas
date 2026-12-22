@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Ferry design tokens — a refined, HIGH-CONTRAST dark theme.
+   The old UI used muted gray-on-darker-gray (neutral-500 on neutral-900), which
+   is what made it hard to read. These raise text contrast and give surfaces a
+   clear, layered hierarchy. */
+@theme {
+  --color-canvas: #0a0d13; /* page background */
+  --color-panel: #141922; /* cards / sections */
+  --color-panel2: #1b212c; /* nested rows, hover */
+  --color-edge: #2a3341; /* borders */
+  --color-edge2: #3a4557; /* stronger borders / focus */
+
+  --color-ink: #f2f5fa; /* primary text — near white */
+  --color-ink2: #c2ccd9; /* secondary text — clearly readable */
+  --color-ink3: #8592a3; /* muted, but still legible */
+
+  --color-accent: #5b9dff; /* primary accent (blue) */
+  --color-accent-strong: #3b82f6;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Legible, unobtrusive scrollbars on the dark surfaces */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-edge2) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-edge2);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Reusable primitives so the whole app stays consistent */
+.card {
+  background: var(--color-panel);
+  border: 1px solid var(--color-edge);
+  border-radius: 0.9rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+}
+.btn-primary {
+  background: var(--color-accent);
+  color: #06122a;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #7db0ff;
+}
+.btn-primary:disabled {
+  background: var(--color-panel2);
+  color: var(--color-ink3);
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-ink2);
+  border: 1px solid var(--color-edge);
+}
+.btn-ghost:hover {
+  background: var(--color-panel2);
+  color: var(--color-ink);
+}
+.field {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-edge2);
+  background: #0c1017;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  outline: none;
+}
+.field::placeholder {
+  color: var(--color-ink3);
+}
+.field:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(91, 157, 255, 0.2);
+}

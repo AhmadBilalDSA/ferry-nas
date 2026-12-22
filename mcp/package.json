@@ -1,0 +1,14 @@
+{
+  "name": "ferry-mcp",
+  "private": true,
+  "type": "module",
+  "description": "MCP server exposing Ferry's API as tools",
+  "bin": {
+    "ferry-mcp": "ferry-mcp.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "license": "MIT"
+}
